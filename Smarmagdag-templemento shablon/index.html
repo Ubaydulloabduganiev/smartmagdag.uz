@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart MagDag</title>
+    <link href="templatemo-nexus-style.css" rel="stylesheet">
+    <style>
+        /* Carousel Styles */
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin: 20px auto;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+        }
+        .carousel {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+        .carousel img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+        .carousel-prev, .carousel-next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 255, 255, 0.2);
+            border: none;
+            color: #00ffff;
+            font-size: 24px;
+            padding: 10px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .carousel-prev:hover, .carousel-next:hover {
+            background: rgba(0, 255, 255, 0.5);
+        }
+        .carousel-prev {
+            left: 10px;
+        }
+        .carousel-next {
+            right: 10px;
+        }
+        .carousel-dots {
+            text-align: center;
+            padding: 10px 0;
+        }
+        .carousel-dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            margin: 0 5px;
+            cursor: pointer;
+        }
+        .carousel-dot.active {
+            background: #00ffff;
+        }
+        .carousel-upload {
+            text-align: center;
+            padding: 10px;
+        }
+        .carousel-upload input[type="file"] {
+            background: rgba(0, 255, 255, 0.1);
+            color: #fff;
+            padding: 10px;
+            border: 1px solid #00ffff;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body id="top">
+    <!-- Enhanced Background Elements -->
+    <div class="cyber-bg">
+        <div class="cyber-gradient"></div>
+        <div class="matrix-rain" id="matrixRain"></div>
+    </div>
+    
+    <div class="particles" id="particlesContainer"></div>
+    <div class="data-streams" id="dataStreams"></div>
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+    <div class="grid-overlay">
+        <div class="grid-lines"></div>
+        <div class="grid-glow"></div>
+    </div>
+    <div class="scanlines"></div>
+    <div class="noise-overlay"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="images/sm.png" class="logo">Smart MagDag</a>
+            <ul class="nav-links">
+                <li><a href="#features">Smart MagDag</a></li>
+                <li><a href="#pricing">Narhlar</a></li>
+                <li><a href="#stats">Natijalar</a></li>
+                <li><a href="#contact">Aloqa va Ro'yhatdan o'tish</a></li>
+            </ul>
+            <button class="mobile-menu-button" id="mobileMenuBtn">
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Carousel -->
+    <section class="hero">
+        <div class="hero-container">
+            <h1 class="hero-title">
+                <span class="hero-nexus">Smart</span><span class="hero-flow">MagDag</span>
+            </h1>
+            <p class="hero-subtitle">Bilim bilan sarmoya qiling, Ishonch bilan savdo qiling!</p>
+            <!-- Carousel -->
+            <div class="carousel-container">
+                <div class="carousel" id="carousel">
+                    <img src="images/1rasm.JPG" alt="Slide 1">
+                    <img src="images/2rasm.JPG" alt="Slide 2">
+                    <img src="images/3rasm.JPG" alt="Slide 3">
+                    <img src="images/4rasm.JPG" alt="Slide 4">
+                    <img src="images/5rasm.JPG" alt="Slide 5">
+                    <img src="images/6rasm.JPG" alt="Slide 6">
+                    <img src="images/7rasm.JPG" alt="Slide 7">
+                    <img src="images/8rasm.JPG" alt="Slide 8">
+                    <img src="images/9rasm.JPG" alt="Slide 9">
+                </div>
+                <button class="carousel-prev" id="carouselPrev">&lt;</button>
+                <button class="carousel-next" id="carouselNext">&gt;</button>
+                <div class="carousel-dots" id="carouselDots"></div>
+            </div>
+
+            <!-- Hero Buttons -->
+            <div class="hero-buttons">
+                <a href="#footer" class="btn-primary">Biz bilan bog'lanish</a>
+                <a href="#reviews" class="btn-secondary">Feedbacklar</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats fade-up" id="stats">
+        <div class="stats-container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-number">500+</span>
+                    <span class="stat-label">Bitirgan o'quvchilar</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number"> $5 mln</span>
+                    <span class="stat-label">O'quvchilar topgan daromadlar</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">2</span>
+                    <span class="stat-label">Filiallar</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features fade-up" id="features">
+        <div class="features-container">
+            <div class="section-header">
+                <h2 class="section-title">Biz o'rgatamiz</h2>
+                <p class="section-subtitle">Smart MagDagda har bir dars alohida bir sanat.</p>
+            </div>
+            <div class="features-grid">
+                <!-- Feature Cards (same as before) -->
+                <div class="feature-card">
+                    <div class="feature-icon"> 🛡️</div>
+                    <h3>Risk management</h3>
+                    <p>Risk Management — xavfni boshqarish, muvaffaqiyat kaliti. Bizning kurslarimizda kapitalingizni himoya qilishni o‘rganasiz.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h3>Money management</h3>
+                    <p>Money Management — pulingizni boshqarish san’ati
+
+Stock tradingda faqat foyda ko‘rish yetarli emas. Har bir savdoda xavfni nazorat qilib, kapitalingizni himoya qilish orqali siz doimiy va barqaror foyda olasiz.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌐</div>
+                    <h3>SMC/ICT</h3>
+                    <p>SMC/ICT — Bozor va texnologiya imkoniyatlarini o‘zlashtirish
+
+Ushbu kurslar sizga zamonaviy texnologiyalar va bozor vositalarini qanday ishlatishni o‘rgatadi. Siz endi ma’lumotlarni tez tahlil qilasiz, savdoni optimallashtirasiz va har bir qaroringizni kuchaytirasiz.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>SNR/SMD</h3>
+                    <p>SNR/SMD — Bozorni tahlil qilish va qaror qabul qilish vositalari
+
+Ushbu kurslar sizga indikatorlar va statistik vositalar yordamida bozorni oldindan ko‘rishni o‘rgatadi. Siz endi har bir savdoni aniq strategiya asosida qilasiz va xatolardan saqlanasiz.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔢</div>
+                    <h3>Matematik gradus</h3>
+                    <p>Mathematics — bozorni raqamlar bilan tushunish
+
+Ushbu kurslar sizga statistika, formulalar va matematik tahlil orqali bozorni oldindan baholashni o‘rgatadi. Siz endi har bir savdoni hisob-kitob asosida, xavfni minimal darajada qilasiz.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🏛️</div>
+                    <h3>Classica</h3>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Minima fugit et, accusamus officia voluptate quibusdam!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+<!--
+    <!-- Reviews Section 
+    <div class="reviews-carousel" id="reviews">
+        <div class="review-track">
+            <div class="review-card">
+                <p class="review-text">“Smart MagDag kurslari tufayli bozorga ishonch bilan kira oldim. Psixologiya va risk boshqaruvini o'rganish menga katta yordam berdi.”</p>
+                <div class="review-author">
+                    <img src="https://i.pravatar.cc/50?img=12" alt="Student 1">
+                    <div>
+                        <h4>Aziza T.</h4>
+                        <span>Bitiruvchi</span>
+                    </div>
+                </div>
+            </div>
+            <div class="review-card">
+                <p class="review-text">“Matematik graduslar bo'yicha bilimlarim keskin oshdi. Endi mustaqil tahlil qila olaman va ishonch bilan trade qilaman.”</p>
+                <div class="review-author">
+                    <img src="https://i.pravatar.cc/50?img=32" alt="Student 2">
+                    <div>
+                        <h4>Sardor K.</h4>
+                        <span>Trader</span>
+                    </div>
+                </div>
+            </div>
+            <div class="review-card">
+                <p class="review-text">“Ustozlar juda professional. Amaliy mashg‘ulotlar orqali haqiqiy bozor tajribasini qo‘lga kiritdim.”</p>
+                <div class="review-author">
+                    <img src="https://i.pravatar.cc/50?img=45" alt="Student 3">
+                    <div>
+                        <h4>Nodira M.</h4>
+                        <span>O‘quvchi</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <button class="review-prev">❮</button>
+        <button class="review-next">❯</button>
+    </div>
+-->
+    <!-- Pricing Section -->
+    <section class="pricing fade-up" id="pricing">
+        <div class="pricing-container">
+            <div class="section-header">
+                <h2 class="section-title">Narhlarimiz</h2>
+                <p class="section-subtitle">Har bir investitsiyangiz kelajagingiz uchun hizmat qiladi</p>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="plan-name">Standard</div>
+                    <div class="plan-price">$799
+                     <span style="font-size: 68px; color: red; text-decoration: line-through; margin-left: 10px;">$1000</span>
+                    </div>
+                    <ul class="plan-features">
+                        <li>Har oylik 12 ta dars</li>
+                        <li>1 oylik nazariy dars</li>
+                        <li>15 kunlik amaliy dars</li>
+                        <li>Asoschilar bilan 5 kunlik Live Trade darslari</li>
+                        <li>Doimiy Mentorlik hizmati</li>
+                    </ul>
+                </div>
+                <div class="pricing-card featured">
+                    <div class="plan-name">Individual</div>
+                    <div class="plan-price">$2999</div>
+                    <ul class="plan-features">
+                        <li>Har oylik 12 ta dars</li>
+                        <li>1 oy nazariy</li>
+                        <li>1 oy amaliy</li>
+                        <li>Doimiy mentorlar nazorati</li>
+                        <li>Jamoaga qo'shilish imkoniyati</li>
+                        <li>15+ shaxsiy strategiyalar</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+<section class="contact fade-up" id="contact">
+    <div class="contact-container">
+        <div class="section-header">
+            <h2 class="section-title">Ro'yhatdan o'ting</h2>
+            <p class="section-subtitle">Ismingiz va Telefon raqamingizni yozib qoldiring!</p>
+        </div>
+        <div class="contact-form-wrapper">
+            <form class="contact-form" id="registrationForm">
+                <div class="form-group">
+                    <label for="name">Ismingiz</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your name" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Telefon raqamingiz</label>
+                    <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" pattern="[0-9]{9,12}" required>
+                </div>
+                <button type="submit" class="btn-primary btn-submit">Yuborish</button>
+            </form>
+            <!-- Message container -->
+            <div id="formMessage" style="margin-top:10px; font-weight:bold;"></div>
+        </div>
+    </div>
+</section>
+
+<!-- JS for CRM integration -->
+<script>
+document.getElementById('registrationForm').addEventListener('submit', async function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const message = document.getElementById('formMessage');
+
+    // Reset message
+    message.textContent = '';
+    message.style.color = '';
+
+    // Validate phone number
+    if (!/^\d{9,12}$/.test(phone)) {
+        message.textContent = 'Iltimos, telefon raqamni to‘g‘ri kiriting (9-12 raqam).';
+        message.style.color = 'red';
+        return;
+    }
+
+    try {
+        const response = await fetch('https://smartmagdag.edutizim.uz/order/entry/?survey=s26', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                name: name,
+                phone: phone,
+                source: 'Registration Form'
+            })
+        });
+
+        if (response.ok) {
+            message.textContent = 'Ro‘yxatdan o‘tish muvaffaqiyatli!';
+            message.style.color = 'green';
+            this.reset();
+        } else {
+            message.textContent = 'CRM bilan bog‘lanishda xatolik yuz berdi.';
+            message.style.color = 'red';
+        }
+    } catch (error) {
+        console.error(error);
+        message.textContent = 'Xatolik yuz berdi, iltimos keyinroq urinib ko‘ring.';
+        message.style.color = 'red';
+    }
+});
+</script>
+
+    <!-- Footer -->
+    <footer class="footer" id="footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#">Litsenziyamiz</a>
+                <span class="footer-separator">•</span>
+                <a href="#">Manzilimiz</a>
+                <span class="footer-separator">•</span>
+                <a href="#">Aloqa</a>
+                <span class="footer-separator">•</span>
+                <a href="tel:+998901234567">📞 +998 90 123 45 67</a>
+                <span class="footer-separator">•</span>
+                <a href="https://instagram.com/yourusername" target="_blank">Instagram</a>
+                <span class="footer-separator">•</span>
+                <a href="https://t.me/yourusername" target="_blank">Telegram</a>
+                <span class="footer-separator">•</span>
+                <a href="https://youtube.com/yourchannel" target="_blank">YouTube</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="templatemo-nexus-scripts.js"></script>
+    <script>
+        // Registration form script (unchanged)
+        document.getElementById('registrationForm').addEventListener('submit', async function(event) {
+            event.preventDefault();
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            try {
+                const response = await fetch('https://smartmagdag.edutizim.uz/order/entry/?survey=s26', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name: name, phone: parseInt(phone), source: 'Registration Form' })
+                });
+                if(response.ok){ alert('Submitted successfully!'); this.reset(); }
+                else throw new Error('CRM submission failed');
+            } catch (error) { console.error('Error:', error); alert('Submission failed'); }
+        });
+
+        // Carousel script (unchanged)
+        const carousel = document.getElementById('carousel');
+        const prevBtn = document.getElementById('carouselPrev');
+        const nextBtn = document.getElementById('carouselNext');
+        const dotsContainer = document.getElementById('carouselDots');
+        let currentIndex = 0;
+        const images = Array.from(carousel.children);
+
+        function updateDots(){
+            dotsContainer.innerHTML = '';
+            images.forEach((_, idx)=>{
+                const dot = document.createElement('span');
+                dot.classList.add('carousel-dot');
+                if(idx===currentIndex) dot.classList.add('active');
+                dot.addEventListener('click', ()=>{currentIndex=idx; updateCarousel();});
+                dotsContainer.appendChild(dot);
+            });
+        }
+        function updateCarousel(){
+            carousel.style.transform = `translateX(-${currentIndex*100}%)`;
+            updateDots();
+        }
+        prevBtn.addEventListener('click', ()=>{ currentIndex=(currentIndex>0)?currentIndex-1:images.length-1; updateCarousel(); });
+        nextBtn.addEventListener('click', ()=>{ currentIndex=(currentIndex<images.length-1)?currentIndex+1:0; updateCarousel(); });
+        updateDots();
+        setInterval(()=>{ currentIndex=(currentIndex<images.length-1)?currentIndex+1:0; updateCarousel(); },5000);
+
+        // Reviews carousel
+        const track = document.querySelector('.review-track');
+        const reviews = document.querySelectorAll('.review-card');
+        const prevReview = document.querySelector('.review-prev');
+        const nextReview = document.querySelector('.review-next');
+        let reviewIndex = 0;
+        function updateReviewCarousel(){ track.style.transform = `translateX(-${reviewIndex*100}%)`; }
+        nextReview.addEventListener('click', ()=>{ reviewIndex=(reviewIndex+1)%reviews.length; updateReviewCarousel(); });
+        prevReview.addEventListener('click', ()=>{ reviewIndex=(reviewIndex-1+reviews.length)%reviews.length; updateReviewCarousel(); });
+        setInterval(()=>{ reviewIndex=(reviewIndex+1)%reviews.length; updateReviewCarousel(); },5000);
+    </script>
+</body>
+</html>
